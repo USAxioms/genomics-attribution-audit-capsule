@@ -1,0 +1,362 @@
+% Template for PLoS
+% Version 3.8 Apr 2026
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended 
+% to minimize problems and delays during our production 
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Once your paper is accepted for publication, 
+% PLEASE REMOVE ALL TRACKED CHANGES in this file 
+% and leave only the final text of your manuscript. 
+% PLOS recommends the use of latexdiff to track changes during review, as this will help to maintain a clean tex file.
+% Visit https://www.ctan.org/pkg/latexdiff?lang=en for info.
+%
+%
+% IMPORTANT
+% Below are a few tips to help format manuscript according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://journals.plos.org/plosone/s/latex
+%
+% There are no restrictions on package use within the LaTeX files except that no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% The manuscript LaTeX source should be contained within a single file (do not use \input, \externaldocument, or similar commands).
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include tables/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file. 
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission. 
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig" instead of "Figure".
+% See http://journals.plos.org/plosone/s/figures for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - spacing/line breaks within cells to alter layout or alignment
+% - do not nest tabular environments (no tabular environments within tabular environments)
+% - no graphics or colored text (cell background color/shading OK)
+% See http://journals.plos.org/plosone/s/tables for table guidelines.
+%
+% For tables that exceed the width of the text column, use the adjustwidth environment as illustrated in the example table in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, OTHER SPECIAL FORMATTING
+%
+% - For bold symbols, use the \boldsymbol command and not \mathbf. 
+% - For inline equations, please be sure to include all portions of an equation in the math environment.  For example, x$^2$ is incorrect; this should be formatted as $x^2$ (or $\mathrm{x}^2$ if the romanized font is desired).
+% - Do not include text that is not math in the math environment. For example, CO2 should be written as CO\textsubscript{2} instead of CO$_2$.
+% - Avoid capturing simple text as equations, for example $<$.
+% - For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+% - When adding superscript or subscripts outside of brackets/braces, please group using {}.  For example, change "[U(D,E,\gamma)]^2" to "{[U(D,E,\gamma)]}^2". 
+% - Do not use \cal for caligraphic font.  Instead, use \mathcal{}.
+% - Avoid splitting for fragmenting a single equation into multiple objects/environments, for example $f(x)$ = $g(x)$ + $h(x)$.
+% - Use math environment for all equations, do not mimic using text.
+% - Avoid using single letters in math mode where possible.
+% - Always use matching parentheses and delimiters, avoid mixing math and text brackets.
+% - Insert spaces around inline equations to ensure proper display after conversion.
+% - Do not use forced numbers for display equation labeling or suppress numbering with \nonumber. 
+%
+% % % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Please contact customercare@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+%\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\setlength{\headheight}{27.023pt}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% Include all user-defined macros below
+
+\newcommand{\lorem}{\textbf{LOREM}}
+\newcommand{\ipsum}{\textbf{IPSUM}}
+
+%% END MACROS SECTION
+
+
+\renewcommand{\ttdefault}{pcr}
+\begin{document}
+\vspace*{0.2in}
+
+\begin{flushleft}
+{\Large
+\textbf{Reproducibility audit and conditional proving claim for ``Benchmarking interpretability of deep learning for predictive genomics''}
+}
+\newline
+\\
+Michael Aaron Russell\textsuperscript{1*}
+\\
+\bigskip
+\textbf{1} Foundation for Aligned Intelligence, Truth, and Humanity (FAITH) / USAxioms, California, United States of America
+\\
+\bigskip
+ORCID: 0009-0001-3360-6709
+\\
+* MICHAEL@USAXIOMS.COM
+\end{flushleft}
+
+\section*{Abstract}
+We audit the published numerical content of a recent benchmark of feature-attribution methods for deep-learning genomic prediction~\cite{reynolds2025}, using only the printed tables, the prose, and the authors' public source archive. We did not retrain any model, did not use UK Biobank data, and did not execute the authors' code; the audit therefore makes no claim about whether the experiments replicate. Under one explicit reading of the half-life constant $\tau$ (the median of the eight Table~3 medians), the recall, ensemble-consistency and composite columns of Table~4 are reproduced within $6\times10^{-4}$, and no other tested reading reproduces them. Six prose statements are contradicted by the paper's own Tables~1 and~2. The feature counts printed for the recall and precision benchmarks imply different numbers of real SNPs (552,600 versus 585,126--585,127). Static inspection of the source archive shows that SmoothGrad was run as the squared variant (\texttt{smoothgrad\string_sq}) with noise standard deviation 1.0 and 5 samples, that Saliency was run without input scaling while the other three methods were scaled by the input, and that a required module (\texttt{utils.py}) is absent. Every check is deterministic and shipped in a hash-verified, standard-library-only Python capsule.
+
+\section*{Author summary}
+A benchmark is only as useful as a stranger's ability to check it. We took a published benchmark of methods that explain neural-network genetic predictions and asked what can be checked without the restricted data. Most of the headline arithmetic checks out once one ambiguous constant is read correctly. Several sentences, however, disagree with the paper's own tables; two feature counts do not match; and the shared code differs from the text in ways that matter, for example one of the four methods is not scaled the same way as the others. We list what we proved by running a check and what remains only a hypothesis, and we provide a small script anyone can run to see the same results.
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+A published number is publicly verifiable only if every input to it is stated. Reynolds and Pan~\cite{reynolds2025} propose three metrics for attribution methods applied to deep networks trained on UK Biobank genotypes: attribution recall (against synthetic spike-in SNPs), attribution precision (against permuted decoy SNPs), and ensemble consistency (relative standard deviation across ten models). Their composite score ranks Saliency~\cite{simonyan2014} first among four methods (Saliency, Gradient SHAP~\cite{lundberg2017}, DeepLIFT~\cite{shrikumar2017}, Integrated Gradients~\cite{sundararajan2017}), each with and without SmoothGrad~\cite{smilkov2017}, implemented in Captum~\cite{kokhlikyan2020}.
+
+The audit follows a gated refinement loop that the author calls Russell Recursive Refinement ($R^3$), described in U.S.\ Patent Application No.~19/383,582 as cited by the author. At every state change the audit (i) analyzes the proposed transition for floating concepts, (ii) refines it, (iii) validates it on four layers (ontological grounding, logical consistency, deterministic replayability, scope fidelity), and (iv) iterates until no error is detected before committing the state to a Cognitive State Ledger (CSL). The ledger records are author-recorded process metadata; only the arithmetic and static-text checks are machine-verified. The patent's architectural targets are not used as measurements anywhere in this work.
+
+\section*{Target manuscript analysis and ontological root-chase}
+\subsection*{Target and extracted claims}
+The target is Reynolds and Pan, \textit{PLoS Comput Biol} 21(12):e1013784, published 5 December 2025~\cite{reynolds2025}. Twelve networks are trained: one on real genotypes plus 400 spike-in SNPs (recall), one on real plus decoy genotypes (precision), and ten on real genotypes (stability). Recall at the top 1\% is the equal-weight mean over four effect types of 100 SNPs each; precision is $1-|\mathrm{TopK(Decoy)}|/|\mathrm{TopK(Real)}|$; stability is $S=2^{-x/\tau}$ for median relative standard deviation $x$; the composite is the geometric mean of the three.
+
+\subsection*{Floating concepts}
+A floating concept is an undefined term, missing parameter, hidden premise or unverified leap. Twelve were identified from the paper alone (FC1--FC12). After inspecting the source archive, their status is as follows.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Floating concepts and their status.}}
+\small
+\begin{tabular}{|p{0.4in}|p{2.6in}|p{2.6in}|}
+\hline
+\textbf{ID} & \textbf{Floating concept (from the paper)} & \textbf{Status after audit}\\ \hline
+FC1 & SmoothGrad noise settings not stated & Resolved from code: \texttt{smoothgrad\string_sq}, 5 samples, stdev 1.0\\ \hline
+FC2 & IG, Gradient SHAP, DeepLIFT settings not stated & Resolved from code: IG 50 steps (Gauss--Legendre); one mean-of-baselines vector\\ \hline
+FC3 & ``Global'' attributions for all methods vs.\ the Saliency formula & Confirmed deviation: Saliency run without input scaling\\ \hline
+FC4 & $\tau$ defined as ``median RSD across methods'' & Resolved by exhaustive reading test (Section~Refinement)\\ \hline
+FC5 & Spike-in generation for validation and test sets & Open (generator not examined for this question)\\ \hline
+FC6 & No predictive accuracy of the networks reported & Open (not in paper; notebooks not examined)\\ \hline
+FC7 & Seed varies shuffling only, or initialization too & Open: depends on absent \texttt{utils.py}\\ \hline
+FC8 & Feature counts differ between recall and precision benchmarks & Demonstrated (check B1); cause not established from the paper (see H1)\\ \hline
+FC9 & Fig~3 ``replicates'' vs.\ one recall model & Open (textual)\\ \hline
+FC10 & Precision definition wording (Introduction vs.\ Methods) & Bounded: Methods formula used\\ \hline
+FC11 & S3 Table caption ranks Saliency least stable; text says most stable & Open: S3 Table not available to this audit\\ \hline
+FC12 & Weight decay and L2 factor listed separately & Resolved from code: one parameter (Adam \texttt{weight\string_decay})\\ \hline
+\end{tabular}
+\end{table}
+
+\section*{Baseline reproduction attempt: failure modes and diagnostic analysis}
+\subsection*{Where, how and why reproduction fails}
+Reproduction from raw data is impossible inside the capsule: UK Biobank data are access-controlled, and the shared archive lacks \texttt{utils.py}, which \texttt{train.py} and \texttt{attribution.py} import (check R1). This is a declared gap, not a finding about the paper. What \emph{can} be attempted is recomputation from the printed tables. Table~\ref{tbl:baseline} lists each attempt and its outcome; in every row the claim does not hold, which is the documented expectation.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Baseline checks (all claims fail, as documented).}}
+\small
+\begin{tabular}{|p{0.35in}|p{2.3in}|p{3.1in}|}
+\hline
+\textbf{ID} & \textbf{Claim tested} & \textbf{Observed}\\ \hline
+B1 & Recall and precision K counts imply the same real-SNP count & Recall: 553,000 features (552,600 real). Precision footnote: total in 1,170,251--1,170,255 (585,126--585,127 real)\\ \hline
+B2 & Table 4 stability reproduces with $\tau$ = median of the 4 base algorithms & $\tau=0.45367$; maximum difference 0.0205 (tolerance 0.0006)\\ \hline
+T1 & Sec.~3.1: epistatic recall at 10\% is 0.34--0.35 for all DNN methods & Table 1 shows 0.28 for Saliency (with and without smoothing)\\ \hline
+T2 & Sec.~3.2: all methods converge to about 0.76 precision at the top 1\% & Table 2 range 0.7678--0.9165\\ \hline
+T3 & Sec.~3.2: unsmoothed GS/DL/IG about 0.38 (10\%) and 0.25 (20\%) & Differences 0.012--0.014 from Table 2 (minor)\\ \hline
+T4 & Sec.~3.2: five precision thresholds & Table 2 prints six columns\\ \hline
+T5 & Discussion: smoothing improves precision for every algorithm at every threshold & Saliency at top 3\%: 0.7438 without, 0.7436 with\\ \hline
+T6 & Discussion: smoothing gives consistent epistatic recall gains & Table 1 differences include 0.00 and $-0.01$ (DeepLIFT at 10\%)\\ \hline
+\end{tabular}
+\label{tbl:baseline}
+\end{table}
+
+\subsection*{Static inspection of the source archive}
+The archive \texttt{SNPBench-main.zip} (SHA-256 \texttt{4a890de5\ldots ed959}) was read as text only. Table~\ref{tbl:repo} lists the findings. Where the archive and the paper agree, that is recorded too.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Source archive versus paper (static text checks R0--R10).}}
+\small
+\begin{tabular}{|p{0.4in}|p{2.9in}|p{2.5in}|}
+\hline
+\textbf{ID} & \textbf{Finding} & \textbf{Relation to the paper}\\ \hline
+R1 & \texttt{utils.py} absent but imported & Archive not runnable as shipped\\ \hline
+R2 & NoiseTunnel \texttt{nt\string_type="smoothgrad\string_sq"}, 5 samples, stdev 1.0, never overridden & Paper describes averaging attributions; the code averages squared attributions\\ \hline
+R3 & Saliency has no \texttt{mult\string_by\string_inputs}; other three methods do & Paper: global attributions for all algorithms\\ \hline
+R4 & \texttt{l2\string_lambda} is used only as optimizer \texttt{weight\string_decay}; L1 default 0 & One regularizer; paper's wording lists two\\ \hline
+R5 & README example: dropout 0.25, monitor metric R$^2$ & Paper: dropout 0.5, Pearson (example file only)\\ \hline
+R6 & Spike-in $\rho$ ranges differ by effect type (dominant 0.018--0.030; epistatic 0.045--0.070) & Paper gives one range 0.018--0.070 (the union)\\ \hline
+R7, R8 & Single mode-baseline vector; IG 50 steps, Gauss--Legendre & Fills gaps; no conflict\\ \hline
+R9 & Decoy permutation per chunk, seed $+$ chunk index; validation $+1$, test $+2$ & Matches S1 Protocol\\ \hline
+R10 & Seed effect on initialization not determinable & FC7 stays open\\ \hline
+\end{tabular}
+\label{tbl:repo}
+\end{table}
+
+\subsection*{Fact versus hypothesis}
+\textbf{Observed and demonstrated} (each produced by an executed check): B1, B2, T1--T6, R1--R10 as stated. \textbf{Provisional hypotheses} (no controlled test in the capsule, not to be read as findings):
+\begin{itemize}
+\item H1: the recall and precision benchmarks used different real-SNP sets, which would explain B1.
+\item H3: linkage disequilibrium gives null real SNPs more attribution than permuted decoys, biasing the precision estimate upward.
+\item H4: the S3 Table uses a different metric from Section~3.3, which would explain FC11.
+\item H5: Saliency's higher recessive recall at strict thresholds (0.15 versus 0.01 for the unsmoothed global methods) is driven by local versus global scaling (R3) rather than by the algorithms. Testing this requires a matched rerun.
+\item H6: noise with standard deviation 1.0 on genotypes coded 0--2, combined with squared averaging (R2), changes top-K rankings relative to plain SmoothGrad; the size of any effect is unknown.
+\end{itemize}
+
+\section*{R3 state-change refinement and proving claim}
+\subsection*{State progression}
+Table~\ref{tbl:csl} summarizes the ledger (S0--S10). Iteration counts are author-recorded.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Cognitive State Ledger summary.}}
+\small
+\begin{tabular}{|p{0.4in}|p{1.7in}|p{0.45in}|p{3.2in}|}
+\hline
+\textbf{State} & \textbf{Transition} & \textbf{Iter.} & \textbf{Committed outcome}\\ \hline
+S0 & init $\to$ ingest & 2 & Metadata, claims; data and code access declared as gap\\ \hline
+S1 & root-chase & 3 & FC1--FC12 classified\\ \hline
+S2 & baseline & 2 & B0--B2 executed; all fail as documented\\ \hline
+S3 & text vs.\ table & 2 & T1--T6 executed; all contradicted\\ \hline
+S4 & failure anatomy & 2 & Demonstrated separated from provisional\\ \hline
+S5 & refine & 3 & $\tau$ reading resolved; P1, P2, P4 hold\\ \hline
+S6 & proving claim & 2 & P3, P5--P8 hold\\ \hline
+S7 & manuscript & 2 & Committed (v1)\\ \hline
+S8 & capsule & 2 & Files committed\\ \hline
+S9 & hashes & 1 & SHA-256 list committed\\ \hline
+S10 & repo ingest & 2 & FC1, FC2, FC12 resolved; FC3 confirmed; FC7 open\\ \hline
+\end{tabular}
+\label{tbl:csl}
+\end{table}
+
+\subsection*{Conditions}
+\begin{itemize}
+\item C1: Tables 1--4 are transcribed as in the capsule fixture.
+\item C2: Recall is the equal-weight mean of the four effect-type recalls at the top 1\% (each stratum has 100 SNPs).
+\item C3: The stability score is $2^{-x/\tau}$ with $\tau$ the median of the eight Table~3 medians (0.4279).
+\item C4: The composite is the geometric mean of recall, precision and stability score.
+\item C5 (for PC4 only): the source archive has the pinned SHA-256 given above.
+\end{itemize}
+
+\subsection*{Conditional proving claim}
+\textbf{PC1.} Under C1--C4, Table~4 recall (P1; maximum difference 0), stability score (P2; $4.8\times10^{-5}$) and composite (P3; $1.6\times10^{-5}$) reproduce within $6\times10^{-4}$.\\
+\textbf{PC2.} Of five tested readings of $\tau$ (median of 8; median of the 4 unsmoothed; median of the 4 smoothed; mean of 8; median of the 4 per-algorithm means), only the median of the eight reproduces Table~4 (P4). This resolves FC4.\\
+\textbf{PC3.} The published ranking is preserved, with Saliency without smoothing first (P5), but its margin over smoothed Saliency is 0.0096 and no uncertainty is reported. The abstract's mean recall gain (+0.1575) and precision gain (+0.0616) reproduce (P6). The recall K values are exactly 1\%, 5\% and 10\% of one 553,000-feature matrix (P7). The Table~2 footnote counts are reproduced by a single integer total between 1,170,251 and 1,170,255 (P8). Observation O1: Saliency does not have the highest top-1\% recall (0.5875 versus 0.61 for the smoothed global methods); its composite lead comes from precision and stability.\\
+\textbf{PC4.} Under C5, the archive facts in Table~\ref{tbl:repo} hold (R0--R10).
+
+\subsection*{Verification oracle and results}
+\texttt{python3 run\string_audit.py} (18 checks) and \texttt{python3 check\string_repo.py SNPBench-main.zip} (11 checks) are the author's own scripts. The first recomputes from the transcribed tables; the second reads the archive's source text with regular expressions. Neither runs, imports or executes any part of the Reynolds and Pan pipeline. They each exit 0 iff every observed outcome equals its documented expectation. Both were run, produced the results above, and regenerated their ledgers byte-identically on repeat runs. $\tau$ is computed from the compared methods, so composite scores are relative to this exact method set: adding a method changes every score.
+
+\section*{Threat model, limitations, boundary conditions and ethical scope}
+\textbf{Transcription.} Table values were transcribed by hand from the PDF; any error is visible in the fixture.\\
+\textbf{What a pass does not show.} Reproducing the arithmetic does not show the experiments are correct or would replicate.\\
+\textbf{Archive versus actual runs.} Defaults in the archive may differ from the settings used for the published results; run configurations and \texttt{utils.py} are absent.\\
+\textbf{Single models.} Recall and precision each come from one trained network, and the three metrics come from different networks but are combined into one score; differences in the third decimal carry no stated uncertainty.\\
+\textbf{Metric design.} Additive recall is 1.00 for every method, so it cannot discriminate. The precision estimator assumes decoys and null real SNPs are equally likely to be highly attributed (H3). Recall differences across effect types are partly confounded with the effect-size ranges built into the simulation (R6).\\
+\textbf{Not examined.} The supplementary tables, the spike-in generator's output, and the notebooks.\\
+\textbf{Ethics and safety.} No individual-level data were used; no outcome of this audit bears on clinical use.
+
+\section*{Conclusion and reproducibility capsule reference}
+Part of the target's headline arithmetic is reproducible from its printed tables under one explicit reading of $\tau$. The remaining discrepancies are small in effect size but checkable, and the code differs from the text in ways, notably SmoothGrad type and Saliency scaling, that should be reported and tested with matched reruns. We suggest the authors state real-SNP counts for both benchmarks, publish run configurations and \texttt{utils.py}, and add uncertainty to the composite ranking.
+
+The capsule contains \texttt{run\string_audit.py}, \texttt{csl\string_ledger.jsonl}, \texttt{README.md}, \texttt{capsule\string_manifest.json} and \texttt{SHA256SUMS.txt} (version 1), and \texttt{check\string_repo.py}, \texttt{csl\string_repo\string_ledger.jsonl}, \texttt{ADDENDUM\string_README.md} and \texttt{SHA256SUMS\string_ADDENDUM.txt} (addendum). Verify with \texttt{sha256sum -c}.
+
+\section*{Supporting information}
+\paragraph*{S1 File.}
+\textbf{Capsule version 1.} Harness, ledger, README, manifest and checksums for the table-arithmetic audit.
+\paragraph*{S2 File.}
+\textbf{Capsule addendum.} Static source-archive checks R0--R10, ledger state S10 and checksums.
+
+\nolinenumbers
+
+\bibliography{refs}
+
+\end{document}
